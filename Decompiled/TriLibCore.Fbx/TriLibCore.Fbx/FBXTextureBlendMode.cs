@@ -1,0 +1,37 @@
+namespace TriLibCore.Fbx;
+
+public enum FBXTextureBlendMode
+{
+	eTranslucent,
+	eAdditive,
+	eModulate,
+	eModulate2,
+	eOver,
+	eNormal,
+	eDissolve,
+	eDarken,
+	eColorBurn,
+	eLinearBurn,
+	eDarkerColor,
+	eLighten,
+	eScreen,
+	eColorDodge,
+	eLinearDodge,
+	eLighterColor,
+	eSoftLight,
+	eHardLight,
+	eVividLight,
+	eLinearLight,
+	ePinLight,
+	eHardMix,
+	eDifference,
+	eExclusion,
+	eSubtract,
+	eDivide,
+	eHue,
+	eSaturation,
+	eColor,
+	eLuminosity,
+	eOverlay,
+	eBlendModeCount
+}

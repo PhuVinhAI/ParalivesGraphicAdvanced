@@ -1,0 +1,10 @@
+namespace Setting;
+
+public enum StoryCardTargetType
+{
+	NoSpecificCharacter,
+	RandomHouseholdCharacterThatMeetsRequirements,
+	AllHouseholdCharactersThatMeetRequirements,
+	AllHouseholdCharacters,
+	RandomHouseholdCharacterThatMeetsRequirementsAndRelationThatMeetsRequirement
+}

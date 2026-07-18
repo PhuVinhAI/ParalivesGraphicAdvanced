@@ -1,0 +1,23 @@
+public enum GameLoadingPhase
+{
+	StartSpecialLot,
+	ShowLoadingScreen,
+	LoadSave,
+	LoadTown,
+	LoadLotCheckImpostor,
+	LoadLotStructure,
+	LoadLotItems,
+	LoadLotItemsForItemLayer,
+	LoadLotNavMesh,
+	LoadTerrain,
+	LoadTutorial,
+	WaitForTerrainToBeLoaded,
+	LoadTerrainNavmesh,
+	LoadCharacters,
+	ShowGame,
+	WaitForTerrainToDestroyImpostor,
+	WaitToUnstuckCharacters,
+	IsDone,
+	IsDoneSpecialLot,
+	WaitToSetTerrainDirty
+}

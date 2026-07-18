@@ -1,0 +1,18 @@
+public struct MultitaskingChecks
+{
+	public MultitaskingChecksState IsFirstPendingInteraction;
+
+	public MultitaskingChecksState AllRunningInteractionsSupportMultitasking;
+
+	public MultitaskingChecksState ThisInteractionSupportMultitasking;
+
+	public MultitaskingChecksState MainHandOccupationIsCompatible;
+
+	public MultitaskingChecksState SecondHandOccupationIsCompatible;
+
+	public MultitaskingChecksState OnlyOneInteractionHasAnEnforcedPosture;
+
+	public MultitaskingChecksState ThisInteractionIsCompatibleWithTheEnforcedPostureOfAnotherRunningInteraction;
+
+	public MultitaskingChecksState ThisInteractionEnforcesAPoseAndAllOtherRunningInteractionsAreCompatibleWithIt;
+}

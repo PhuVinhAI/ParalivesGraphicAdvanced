@@ -1,0 +1,21 @@
+public enum ParticleEffectTypes
+{
+	None,
+	Wall,
+	Snap,
+	ItemPlace,
+	Shower,
+	Fire,
+	BrokenToilet,
+	FireExtinguisher,
+	Stink,
+	Music,
+	TutorialHightlight,
+	Bath,
+	Sink,
+	Fireplace,
+	Sparks,
+	Burnt,
+	Cooking,
+	TastyFood
+}

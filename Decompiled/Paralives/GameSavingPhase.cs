@@ -1,0 +1,20 @@
+public enum GameSavingPhase
+{
+	Init,
+	SaveLotImpostor,
+	SaveLotFetchItems,
+	SaveLotFetchData,
+	SaveTownTerrain,
+	SaveTownLotPerimeters,
+	SaveTownRoads,
+	SaveCharacters,
+	SaveGeneralData,
+	SaveThumbnail,
+	SaveDirtyAssetsInGame,
+	SaveDirtyAssetsInHousehold,
+	SaveDirtyAssetsInTown,
+	CopySaveAsDefaultTown,
+	WaitForUnloadAssets,
+	ShowEndFloatingText,
+	Completed
+}

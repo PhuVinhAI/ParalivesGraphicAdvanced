@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TriLibCore.Textures</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net45</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>15.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="UnityEngine">
+      <HintPath>..\..\Paralives\Paralives_Data\Managed\UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="TriLibCore">
+      <HintPath>..\..\Paralives\Paralives_Data\Managed\TriLibCore.dll</HintPath>
+    </Reference>
+    <Reference Include="StbImageSharp">
+      <HintPath>..\..\Paralives\Paralives_Data\Managed\StbImageSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

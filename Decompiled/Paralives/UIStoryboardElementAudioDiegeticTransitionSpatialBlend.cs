@@ -1,0 +1,4 @@
+public class UIStoryboardElementAudioDiegeticTransitionSpatialBlend
+{
+	public float AudioDiegeticTransitionSpatialBlend;
+}

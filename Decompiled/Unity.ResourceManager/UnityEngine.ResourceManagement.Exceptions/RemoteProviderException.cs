@@ -1,0 +1,25 @@
+using System;
+using UnityEngine.ResourceManagement.ResourceLocations;
+using UnityEngine.ResourceManagement.Util;
+
+namespace UnityEngine.ResourceManagement.Exceptions;
+
+public class RemoteProviderException : ProviderException
+{
+	public UnityWebRequestResult WebRequestResult { get; }
+
+	public RemoteProviderException(string message, IResourceLocation location = null, UnityWebRequestResult uwrResult = null, Exception innerException = null)
+		: base(message, location, innerException)
+	{
+		WebRequestResult = uwrResult;
+	}
+
+	public override string ToString()
+	{
+		if (WebRequestResult != null)
+		{
+			return $"{GetType().Name} : {Message}\nUnityWebRequest result : {WebRequestResult}\n{base.InnerException}";
+		}
+		return base.ToString();
+	}
+}

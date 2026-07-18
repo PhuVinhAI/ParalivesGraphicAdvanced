@@ -1,0 +1,10 @@
+namespace Setting;
+
+public enum AnimationRiggingConstraintsWeightFields
+{
+	GeneralConstraintWeight,
+	TwoBoneIKConstraintTargetPositionWeight,
+	TwoBoneIKConstraintTargetRotationWeight,
+	TwoBoneIKConstraintHintWeight,
+	MultiPositionSourceObjectWeight
+}

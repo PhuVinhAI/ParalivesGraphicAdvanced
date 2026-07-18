@@ -1,0 +1,28 @@
+namespace UnityEngine.Rendering.Universal;
+
+internal enum URPProfileId
+{
+	UniversalRenderTotal,
+	UpdateVolumeFramework,
+	RenderCameraStack,
+	AdditionalLightsShadow,
+	ColorGradingLUT,
+	CopyColor,
+	CopyDepth,
+	DepthNormalPrepass,
+	DepthPrepass,
+	DrawOpaqueObjects,
+	DrawTransparentObjects,
+	MainLightShadow,
+	ResolveShadows,
+	SSAO,
+	StopNaNs,
+	SMAA,
+	GaussianDepthOfField,
+	BokehDepthOfField,
+	MotionBlur,
+	PaniniProjection,
+	UberPostProcess,
+	Bloom,
+	FinalBlit
+}

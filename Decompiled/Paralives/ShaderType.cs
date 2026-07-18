@@ -1,0 +1,25 @@
+public enum ShaderType
+{
+	Simple = 0,
+	UNUSED = 1,
+	GrayMask = 2,
+	NonRecolorable = 3,
+	TreeLeaves = 100,
+	Mirror = 101,
+	GlassObjects = 102,
+	FoliageGrayscale = 103,
+	FoliageGrayscaleGradient = 104,
+	FoliageNonRecolored = 105,
+	GlassPanes = 106,
+	Water = 107,
+	HangingRopeAndCloth = 108,
+	ScreenAnimations = 109,
+	BathWater = 110,
+	Blackout = 120,
+	Skin = 200,
+	PatternThumbnailPreview = 201,
+	PixelCensoring = 202,
+	Doodle = 300,
+	Painting = 301,
+	FireAlarmWaves = 305
+}

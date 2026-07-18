@@ -1,0 +1,20 @@
+public enum FontTypes
+{
+	Default,
+	Cursive,
+	Marker,
+	Bubble,
+	ClickerScript,
+	AdvertBold,
+	Bold,
+	BubblyCursive,
+	Clean,
+	Creepy,
+	CremeCafe,
+	Gothic,
+	Handwriting,
+	HandwritingCapital,
+	RetroDinner,
+	Robotic,
+	Traditional
+}
