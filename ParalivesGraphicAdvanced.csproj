@@ -177,4 +177,18 @@
   </ItemGroup>
 
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+  <!-- Post-build: Tự động copy DLL vào BepInEx plugins folder của game -->
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <PropertyGroup>
+      <GamePluginsDir>..\Paralives\BepInEx\plugins</GamePluginsDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(GamePluginsDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GamePluginsDir)" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(GamePluginsDir)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Message Text="========================================" Importance="high" />
+    <Message Text="  Copied $(TargetFileName) -> $(GamePluginsDir)" Importance="high" />
+    <Message Text="  Ready to test in Paralives!" Importance="high" />
+    <Message Text="========================================" Importance="high" />
+  </Target>
 </Project>

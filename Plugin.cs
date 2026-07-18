@@ -1,13 +1,10 @@
 using BepInEx;
 using HarmonyLib;
+using System.Reflection;
 using UnityEngine;
 
 namespace ParalivesGraphicAdvanced
 {
-    /// <summary>
-    /// Paralives Graphic Advanced - Mod đồ họa nâng cao cho Paralives.
-    /// Mở rộng các tùy chọn đồ họa ngoài những gì game cung cấp mặc định.
-    /// </summary>
     [BepInPlugin(GUID, NAME, VERSION)]
     public class Plugin : BaseUnityPlugin
     {
@@ -15,68 +12,136 @@ namespace ParalivesGraphicAdvanced
         public const string NAME = "Paralives Graphic Advanced";
         public const string VERSION = "1.0.0";
 
-        // Harmony instance - dùng để patch code game
         private Harmony harmony;
 
         private void Awake()
         {
-            Logger.LogInfo("=== Paralives Graphic Advanced v" + VERSION + " ===");
-            Logger.LogInfo("Initializing...");
+            Logger.LogInfo($"=== {NAME} v{VERSION} ===");
+            Logger.LogInfo("Initializing graphics patches...");
 
-            // Khởi tạo Harmony để bắt đầu patching
-            harmony = new Harmony(GUID);
+            try
+            {
+                harmony = new Harmony(GUID);
 
-            // Patch tất cả các class có [HarmonyPatch] trong assembly này
-            harmony.PatchAll();
+                // ============================================================
+                // CHIẾN LƯỢC MỚI: Patch SETTER Screen.fullScreen
+                // Dù code nào trong game set fullScreen = false, ta ép thành true
+                // ============================================================
 
-            Logger.LogInfo("Mod loaded successfully! All patches applied.");
-            Logger.LogInfo("Check game options menu for extended graphics settings.");
+                // 1. Patch Screen.set_fullScreen - ép luôn true
+                var setFullScreen = typeof(Screen).GetProperty("fullScreen",
+                    BindingFlags.Public | BindingFlags.Static)?.GetSetMethod();
+
+                if (setFullScreen != null)
+                {
+                    harmony.Patch(setFullScreen,
+                        prefix: new HarmonyMethod(typeof(Patch_Screen), nameof(Patch_Screen.FullScreenSetter_Prefix)));
+                    Logger.LogInfo("[PGA] Patched Screen.set_fullScreen");
+                }
+                else
+                {
+                    Logger.LogWarning("[PGA] Could not find Screen.set_fullScreen!");
+                }
+
+                // 2. Patch Screen.SetResolution - ép fullscreen=true
+                var setRes = typeof(Screen).GetMethod("SetResolution",
+                    BindingFlags.Public | BindingFlags.Static, null,
+                    new[] { typeof(int), typeof(int), typeof(bool) }, null);
+
+                if (setRes != null)
+                {
+                    harmony.Patch(setRes,
+                        prefix: new HarmonyMethod(typeof(Patch_Screen), nameof(Patch_Screen.SetResolution_Prefix)));
+                    Logger.LogInfo("[PGA] Patched Screen.SetResolution");
+                }
+
+                // 3. Vẫn giữ patch Video.UpdateWhenDirty để ép LOD, shadow, AA
+                harmony.PatchAll(typeof(Patch_Video_UpdateWhenDirty));
+                Logger.LogInfo("[PGA] Patch_Video_UpdateWhenDirty registered");
+
+                Logger.LogInfo("All patches applied successfully!");
+            }
+            catch (System.Exception ex)
+            {
+                Logger.LogError($"Failed to apply patches: {ex}");
+            }
+        }
+
+        private void Start()
+        {
+            // Fallback: nếu patch setter không hoạt động, set trực tiếp
+            Resolution native = Screen.resolutions[Screen.resolutions.Length - 1];
+            Screen.SetResolution(native.width, native.height, true);
+            Screen.fullScreen = true;
+            Logger.LogInfo($"[PGA] Start: Forced FullScreen {native.width}x{native.height}");
         }
 
         private void OnDestroy()
         {
-            // Cleanup - gỡ patch khi mod bị unload
-            if (harmony != null)
-            {
-                Logger.LogInfo("Unpatching all Harmony patches...");
-                harmony.UnpatchSelf();
-            }
+            harmony?.UnpatchSelf();
+            Logger.LogInfo("[PGA] Patches removed.");
         }
     }
 
     // ====================================================================
-    //  PATCH 1: Log khi cài đặt video được áp dụng
-    //  Class gốc: Setting.Video.UpdateWhenDirty()
+    //  PATCH SCREEN SETTER: Bất kỳ code nào gán Screen.fullScreen = X đều thành true
+    // ====================================================================
+    public class Patch_Screen
+    {
+        public static bool FullScreenSetter_Prefix(ref bool value)
+        {
+            if (!value)
+            {
+                Debug.Log("[PGA] Intercepted Screen.fullScreen = false → forced true");
+                value = true;
+            }
+            return true; // Gọi setter gốc với value đã bị ép true
+        }
+
+        public static bool SetResolution_Prefix(int width, int height, ref bool fullscreen)
+        {
+            if (!fullscreen)
+            {
+                Debug.Log($"[PGA] Intercepted SetResolution({width},{height},false) → forced true");
+                fullscreen = true;
+            }
+            return true;
+        }
+    }
+
+    // ====================================================================
+    //  PATCH UPDATE WHEN DIRTY: Ép LOD, Shadow, AA
     // ====================================================================
     [HarmonyPatch(typeof(Setting.Video), nameof(Setting.Video.UpdateWhenDirty))]
     class Patch_Video_UpdateWhenDirty
     {
-        // Postfix chạy SAU method gốc - dùng để log hoặc trigger thêm logic
-        static void Postfix(Setting.Video __instance)
+        static void Prefix(Setting.Video __instance)
         {
-            Debug.Log($"[GraphicAdvanced] Video settings applied. " +
-                      $"FullScreen={__instance.IsFullScreen}, " +
-                      $"VSync={__instance.VerticalSync}, " +
-                      $"LOD={__instance.LODQualityLevel}");
-        }
-    }
+            if (!__instance.IsFullScreen)
+            {
+                __instance.IsFullScreen = true;
+            }
 
-    // ====================================================================
-    //  PATCH 2: Mẫu Prefix - Can thiệp TRƯỚC khi method gốc chạy
-    //  Đây là template mẫu, bạn có thể uncomment và sửa để thử
-    // ====================================================================
-    /*
-    [HarmonyPatch(typeof(Setting.Video), nameof(Setting.Video.Start))]
-    class Patch_Video_Start
-    {
-        // Prefix chạy TRƯỚC method gốc
-        // return false = skip method gốc, return true = chạy tiếp
-        static bool Prefix(Setting.Video __instance)
+            if (__instance.LODQualityLevel != LODQualityLevel.VeryHigh)
+            {
+                __instance.LODQualityLevel = LODQualityLevel.VeryHigh;
+            }
+        }
+
+        static void Postfix()
         {
-            Debug.Log("[GraphicAdvanced] Video.Start() called - running custom logic");
-            // TODO: Thêm logic tùy chỉnh ở đây
-            return true; // true = vẫn cho method gốc chạy
+            if (QualitySettings.shadowDistance < 150f)
+                QualitySettings.shadowDistance = 150f;
+            if (QualitySettings.shadowResolution != UnityEngine.ShadowResolution.VeryHigh)
+                QualitySettings.shadowResolution = UnityEngine.ShadowResolution.VeryHigh;
+            if (QualitySettings.shadowCascades != 4)
+                QualitySettings.shadowCascades = 4;
+            if (QualitySettings.antiAliasing < 4)
+                QualitySettings.antiAliasing = 4;
+            if (QualitySettings.anisotropicFiltering != AnisotropicFiltering.ForceEnable)
+                QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
+            if (!QualitySettings.softParticles)
+                QualitySettings.softParticles = true;
         }
     }
-    */
 }
